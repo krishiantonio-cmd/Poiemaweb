@@ -1,0 +1,75 @@
+---
+// Payment screen — shows the order summary, discount code, and Wise QR.
+---
+
+<div id="payView" class="view pay-view hidden">
+  <div class="pay-wrap">
+    <button class="back-link" onclick="goBack()"><span>←</span> Return to menu</button>
+
+    <div class="pay-head">
+      <div class="pay-eyebrow">Step 01 — Payment</div>
+      <h2 class="pay-title">Reserve your <br />moment</h2>
+    </div>
+
+    <div class="pay-card">
+      <div class="summary-row">
+        <div class="summary-label" id="sumName">—</div>
+        <div class="summary-value" id="sumDuration">—</div>
+      </div>
+      <ul class="summary-includes" id="sumIncludes"></ul>
+
+      <div class="summary-row subtotal hidden" id="subtotalRow">
+        <div class="summary-label">Subtotal</div>
+        <div class="summary-value">€<span id="subtotalAmount">0</span></div>
+      </div>
+      <div class="summary-row discount hidden" id="discountRow">
+        <div class="summary-label">
+          Discount · <span id="discountCodeLabel"></span>
+        </div>
+        <div class="summary-value">−€<span id="discountAmount">0</span></div>
+      </div>
+
+      <div class="summary-row total">
+        <div class="summary-label">Total Due</div>
+        <div class="summary-value">€<span id="sumPrice">0</span></div>
+      </div>
+
+      <div class="discount-block" style="margin-top: 22px;">
+        <div class="discount-label">Discount Code</div>
+        <div id="discountInputWrap">
+          <div class="discount-input-row">
+            <input
+              id="discountInput"
+              class="discount-input"
+              type="text"
+              placeholder="Enter code"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="discount-apply" onclick="applyCode()">Apply</button>
+          </div>
+          <div class="discount-error" id="discountError"></div>
+        </div>
+        <div id="discountAppliedWrap" class="hidden">
+          <div class="discount-applied">
+            <div class="discount-applied-text" id="discountAppliedText">—</div>
+            <button class="discount-remove" onclick="removeCode()" title="Remove">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-card">
+      <div class="qr-block">
+        <div class="qr-instruction">Scan with your Wise app</div>
+        <div class="qr-sub">Pay €<span id="qrAmount">0</span></div>
+        <div class="qr-img">
+          <img src="/wise-qr.jpg" alt="Wise payment QR code" />
+        </div>
+        <div class="qr-note">Once payment is sent, tap below to reserve your time.</div>
+      </div>
+    </div>
+
+    <button class="paid-btn" onclick="confirmPaid()">I've paid — Reserve my time</button>
+  </div>
+</div>

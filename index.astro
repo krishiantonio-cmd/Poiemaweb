@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import MenuList from '../components/MenuList.astro';
+import Packages from '../components/Packages.astro';
+import HouseRules from '../components/HouseRules.astro';
+import PaymentView from '../components/PaymentView.astro';
+import ConfirmationView from '../components/ConfirmationView.astro';
+import { config } from '../data/menu.js';
+---
+
+<BaseLayout title="Poiema Spa — Exclusively Yours">
+  <div id="menuView" class="view active">
+    <Hero />
+    <MenuList />
+    <Packages />
+    <HouseRules />
+  </div>
+
+  <PaymentView />
+  <ConfirmationView />
+
+  <!-- Site config injected for client script -->
+  <script is:inline define:vars={{ config }}>
+    window.POIEMA_CONFIG = config;
+  </script>
+
+  <script src="../scripts/app.js"></script>
+</BaseLayout>

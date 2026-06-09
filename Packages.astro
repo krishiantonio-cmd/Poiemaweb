@@ -1,0 +1,48 @@
+---
+import { packages } from '../data/menu.js';
+---
+
+<section class="packages">
+  <div class="section">
+    <div class="section-head">
+      <div class="section-eyebrow">Signature Collections</div>
+      <h2 class="section-title">The <em>Packages</em></h2>
+      <p class="section-sub">For those who keep coming back</p>
+    </div>
+
+    <div class="package-grid">
+      {packages.map((p) => (
+        <article class={`package ${p.featured ? 'featured' : ''}`}>
+          <div class="pkg-corner">{p.corner}</div>
+          <div class="pkg-label">{p.label}</div>
+          <div class="pkg-name">{p.name}</div>
+          <div class="pkg-duration">{p.duration}</div>
+          <div class="pkg-divider"></div>
+          <ul class="pkg-includes">
+            {p.includes.map((inc) => (
+              <li>
+                <b>{inc.qty}</b>
+                <span>{inc.item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pkg-foot">
+            <div class="pkg-price-wrap">
+              <span class="pkg-currency">€</span><span class="pkg-price">{p.price}</span>
+            </div>
+            <button
+              class="pkg-cta"
+              data-type="package"
+              data-name={p.fullName}
+              data-duration={p.durationSummary}
+              data-price={p.price}
+              data-includes={p.includesSummary.join('|')}
+            >
+              Choose
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import { services } from '../data/menu.js';
+---
+
+<section class="section">
+  <div class="section-head">
+    <div class="section-eyebrow">The Menu</div>
+    <h2 class="section-title">À la <em>carte</em></h2>
+    <p class="section-sub">Choose a single ritual</p>
+  </div>
+
+  <ul class="menu-list">
+    {services.map((s) => (
+      <li
+        class="menu-item"
+        data-type="single"
+        data-name={s.name}
+        data-duration={s.duration}
+        data-price={s.price}
+        data-includes={s.includes.join('|')}
+      >
+        <div>
+          <div class="menu-name">{s.displayName}</div>
+          <div class="menu-duration">{s.duration}</div>
+        </div>
+        <div class="menu-price">€{s.price}</div>
+        <div class="menu-arrow">→</div>
+      </li>
+    ))}
+  </ul>
+</section>

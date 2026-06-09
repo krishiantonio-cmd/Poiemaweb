@@ -1,0 +1,32 @@
+---
+// Final confirmation screen — shown after the "I've paid" button.
+---
+
+<div id="confView" class="view conf-view hidden">
+  <div class="conf-wrap">
+    <div class="conf-seal">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b08a4a" stroke-width="1.2">
+        <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" />
+      </svg>
+    </div>
+
+    <h2 class="conf-title">With love, <br />received.</h2>
+    <p class="conf-body">
+      Your <strong id="confName">—</strong> is being prepared.<br />Two more small steps:
+    </p>
+
+    <div class="conf-actions">
+      <a id="calendlyLink" class="conf-btn primary" target="_blank" rel="noopener">
+        Reserve a time →
+      </a>
+      <a id="whatsappLink" class="conf-btn secondary" target="_blank" rel="noopener">
+        Send confirmation on WhatsApp
+      </a>
+    </div>
+
+    <p class="conf-foot">
+      Your booking is confirmed once Krishi sends a sweet reply on WhatsApp.<br />
+      <a href="#" onclick="goBack(); return false;">← Back to the menu</a>
+    </p>
+  </div>
+</div>
